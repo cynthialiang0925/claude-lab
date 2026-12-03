@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>梁宇芹 Cynthia｜作品集 Portfolio</title>
+  <meta name="description" content="梁宇芹 Liang Yu Chin（Cynthia）的作品集：教育 × 內容設計 × 專案企劃。將複雜知識轉化為可執行的內容方案、學習設計與專案實踐。">
+  <style>
+    :root {
+      /* 莫蘭迪色系 */
+      --bg:        #EEEAE4;
+      --surface:   #F7F5F1;
+      --surface-2: #E6E0D8;
+      --ink:       #3F3B38;
+      --ink-soft:  #6B645F;
+      --sage:      #9AA595;
+      --sage-deep: #56624F;
+      --rose:      #C9A9A0;
+      --rose-deep: #8A675E;
+      --blue:      #A3AFB7;
+      --blue-deep: #55636D;
+      --sand:      #D8CBB8;
+      --sand-deep: #7D6B52;
+      --line:      #DDD6CC;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(63,59,56,.04), 0 8px 24px rgba(63,59,56,.06);
+      --shadow-lg: 0 2px 4px rgba(63,59,56,.05), 0 18px 40px rgba(63,59,56,.10);
+      --wrap: 960px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      letter-spacing: .02em;
+    }
+    body.modal-open { overflow: hidden; }
+
+    a { color: var(--rose-deep); }
+    :focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3, h4 { line-height: 1.35; margin: 0; }
+    p { margin: 0; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+
+    .skip {
+      position: absolute; left: 1rem; top: -3rem;
+      background: var(--ink); color: var(--surface);
+      padding: .5rem 1rem; border-radius: 8px; text-decoration: none; z-index: 50;
+    }
+    .skip:focus { top: 1rem; }
+
+    /* 閱讀進度 */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--sage), var(--rose));
+      z-index: 30;
+    }
+
+    /* ── 導覽列 ── */
+    header.site {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(238,234,228,.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+    .brand { font-weight: 600; text-decoration: none; color: var(--ink); letter-spacing: .08em; padding: .5rem 0; }
+    .brand span { color: var(--ink-soft); font-weight: 400; font-size: .85rem; margin-left: .35rem; }
+    nav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+    nav a {
+      display: block; padding: .55rem .85rem; border-radius: 999px;
+      color: var(--ink-soft); text-decoration: none; font-size: .95rem;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover { background: var(--surface); color: var(--ink); }
+    nav a.active { background: var(--ink); color: var(--surface); }
+    nav small { display: none; }
+    .menu-btn {
+      display: none; width: 44px; height: 44px; border: 0; background: transparent;
+      border-radius: 10px; cursor: pointer; color: var(--ink);
+    }
+    .menu-btn svg { width: 24px; height: 24px; }
+
+    @media (max-width: 720px) {
+      .menu-btn { display: grid; place-items: center; }
+      nav {
+        position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--surface); border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow); display: none;
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; padding: .5rem 1.25rem 1rem; gap: .25rem; }
+      nav a { padding: .8rem 1rem; border-radius: 12px; font-size: 1rem; }
+      nav small { display: inline; margin-left: .5rem; opacity: .7; font-size: .8rem; }
+    }
+
+    /* ── 共用區塊 ── */
+    section { scroll-margin-top: 72px; padding: 5rem 0 1rem; }
+    .eyebrow {
+      font-size: .8rem; letter-spacing: .25em; color: var(--sage-deep);
+      text-transform: uppercase; font-weight: 600; margin-bottom: .6rem;
+    }
+    .sec-title { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; letter-spacing: .06em; }
+    .sec-lead { color: var(--ink-soft); margin-top: .75rem; max-width: 40em; }
+    .sub-h {
+      font-size: 1.05rem; font-weight: 600; color: var(--ink);
+      margin: 3.25rem 0 1.25rem; display: flex; align-items: center; gap: .75rem;
+      letter-spacing: .08em;
+    }
+    .sub-h em { font-style: normal; font-weight: 400; color: var(--ink-soft); font-size: .85rem; letter-spacing: .05em; }
+    .sub-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .card {
+      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .grid { display: grid; gap: 1rem; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+    .chips li {
+      font-size: .8rem; padding: .15rem .7rem; border-radius: 999px;
+      background: var(--surface-2); color: var(--ink-soft);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      min-height: 46px; padding: .6rem 1.35rem; border-radius: 999px;
+      font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--surface);
+      transition: transform .15s, background .2s, color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); background: #2f2c2a; }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: var(--surface); border-color: var(--ink-soft); }
+
+    /* ── 首頁 Hero ── */
+    .hero { padding-top: 4.5rem; }
+    .hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 2.25rem; align-items: center; }
+    .avatar {
+      width: 132px; height: 132px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--rose), var(--sand) 60%, var(--sage));
+      color: var(--surface); font-size: 3rem; font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); letter-spacing: .1em; font-weight: 600; }
+    .hero .en { color: var(--ink-soft); letter-spacing: .14em; margin-top: .25rem; }
+    .tagline {
+      margin-top: 1rem; font-size: clamp(1.05rem, 2.6vw, 1.25rem); font-weight: 500;
+      display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center;
+    }
+    .tagline i { font-style: normal; color: var(--rose); }
+    .hero .lead { color: var(--ink-soft); margin-top: .5rem; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+    blockquote.motto {
+      margin: 3rem 0 0; padding: 2rem 2rem 2rem 2.25rem;
+      border-left: 5px solid var(--rose);
+    }
+    .motto p { font-size: clamp(1.2rem, 3.4vw, 1.45rem); font-weight: 500; line-height: 1.7; }
+    .motto .sub { margin-top: .6rem; font-size: .95rem; font-weight: 400; color: var(--ink-soft); font-style: italic; }
+
+    .stats { margin-top: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .stat { padding: 1.1rem 1.25rem; }
+    .stat b { display: block; font-size: 1.6rem; color: var(--sage-deep); line-height: 1.3; font-weight: 600; }
+    .stat span { font-size: .85rem; color: var(--ink-soft); }
+
+    .quicknav { margin-top: 1.25rem; }
+    .qn {
+      display: block; padding: 1.4rem 1.4rem 1.25rem; text-decoration: none; color: inherit;
+      border-top: 4px solid var(--c); transition: transform .2s, box-shadow .2s;
+    }
+    .qn:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .qn h3 { font-size: 1.1rem; }
+    .qn h3 small { font-weight: 400; color: var(--ink-soft); font-size: .8rem; margin-left: .35rem; letter-spacing: .05em; }
+    .qn p { color: var(--ink-soft); font-size: .92rem; margin: .4rem 0 .9rem; }
+    .qn .go { font-size: .88rem; color: var(--ink); font-weight: 500; }
+
+    .c-sage { --c: var(--sage); --cd: var(--sage-deep); }
+    .c-rose { --c: var(--rose); --cd: var(--rose-deep); }
+    .c-blue { --c: var(--blue); --cd: var(--blue-deep); }
+    .c-sand { --c: var(--sand); --cd: var(--sand-deep); }
+
+    /* ── 個人簡介 ── */
+    .about-head { font-size: clamp(1.15rem, 3vw, 1.35rem); font-weight: 500; margin-top: 1.25rem; max-width: 30em; }
+    .about-en { color: var(--ink-soft); font-style: italic; margin-top: .4rem; font-size: .95rem; }
+
+    .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .tl { padding: 1.4rem 1.5rem; display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
+    .tl time { color: var(--ink-soft); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .tl h3 { font-size: 1.08rem; }
+    .tl h3 small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .82rem; letter-spacing: .03em; }
+    .tl ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .95rem; }
+    .tl li + li { margin-top: .25rem; }
+    .tl strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 560px) { .tl { grid-template-columns: 1fr; gap: .25rem; } }
+
+    details.skill { border-top: 4px solid var(--c); transition: box-shadow .2s; }
+    details.skill:hover { box-shadow: var(--shadow-lg); }
+    details.skill summary {
+      list-style: none; cursor: pointer; padding: 1.25rem 1.35rem; border-radius: var(--radius);
+      display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: start;
+    }
+    details.skill summary::-webkit-details-marker { display: none; }
+    .skill h3 { font-size: 1.05rem; }
+    .skill h3 small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .8rem; letter-spacing: .03em; margin-top: .15rem; }
+    .skill .chips { grid-column: 1 / -1; margin-top: .6rem; }
+    .skill .chips li { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: var(--cd); }
+    .toggle {
+      font-size: .8rem; color: var(--ink-soft); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: .35rem; padding-top: .2rem;
+    }
+    .toggle::after {
+      content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-2px); transition: transform .25s;
+    }
+    details[open] .toggle::after { transform: rotate(-135deg) translateY(-2px); }
+    .toggle .t-close { display: none; }
+    details[open] .t-open { display: none; }
+    details[open] .t-close { display: inline; }
+    .case { padding: 0 1.35rem 1.35rem; }
+    .case h4 { font-size: .92rem; color: var(--cd); margin-bottom: .5rem; }
+    .case ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .93rem; }
+    .case li + li { margin-top: .3rem; }
+
+    .tools { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .tool { padding: 1.2rem 1.3rem; }
+    .tool h3 { font-size: .95rem; margin-bottom: .7rem; display: flex; gap: .5rem; align-items: center; }
+    .tool h3 span { font-size: 1.1rem; }
+    .tool .chips li { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+
+    .langs { list-style: none; margin: 0; padding: 1.4rem 1.5rem; display: grid; gap: 1.1rem; }
+    .lang { display: grid; grid-template-columns: 7.5rem 1fr 5.5rem; gap: 1rem; align-items: center; }
+    .lang b { font-weight: 600; }
+    .lang b small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .78rem; }
+    .meter { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: inherit; background: var(--c); width: var(--w); }
+    .lang span { font-size: .85rem; color: var(--ink-soft); text-align: right; }
+    @media (max-width: 520px) {
+      .lang { grid-template-columns: 1fr auto; }
+      .lang .meter { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    .interests { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .interest { padding: 1.1rem 1.2rem; display: flex; gap: .85rem; align-items: flex-start; }
+    .interest .ico {
+      flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--c) 28%, var(--surface)); font-size: 1.15rem;
+    }
+    .interest b { display: block; font-size: .98rem; }
+    .interest p { font-size: .86rem; color: var(--ink-soft); line-height: 1.65; margin-top: .15rem; }
+
+    /* ── 專案實踐 ── */
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 1.25rem; }
+    .filters button {
+      font: inherit; font-size: .9rem; min-height: 40px; padding: .35rem 1rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filters button:hover { border-color: var(--ink-soft); color: var(--ink); }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    .projects { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .project {
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .2s, box-shadow .2s, opacity .25s;
+    }
+    .project[hidden] { display: none; }
+    .project:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .p-cover {
+      height: 120px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, var(--surface)), color-mix(in srgb, var(--c) 30%, var(--surface)));
+      display: flex; align-items: flex-end; padding: 1rem 1.35rem;
+    }
+    .p-cover .num {
+      position: absolute; right: 1rem; top: .2rem; font-size: 4.5rem; font-weight: 700;
+      color: rgba(255,255,255,.45); line-height: 1; letter-spacing: -.02em;
+    }
+    .p-cover .emoji { font-size: 2rem; }
+    .p-body { padding: 1.25rem 1.35rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .p-body h3 { font-size: 1.12rem; }
+    .p-body h3 small { display: block; font-size: .8rem; font-weight: 400; color: var(--ink-soft); letter-spacing: .03em; margin-top: .15rem; }
+    .p-body > p { color: var(--ink-soft); font-size: .93rem; margin: .7rem 0 .9rem; }
+    .p-metrics { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 1rem; }
+    .p-metrics div { font-size: .8rem; color: var(--ink-soft); }
+    .p-metrics b { display: block; font-size: 1.15rem; color: var(--cd); font-weight: 600; }
+    .project .chips { margin-bottom: 1.1rem; }
+    .project .btn { margin-top: auto; align-self: flex-start; }
+
+    /* 專案詳情視窗 */
+    dialog {
+      border: 0; padding: 0; width: min(760px, 100% - 2rem); max-height: min(88vh, 900px);
+      border-radius: 22px; background: var(--surface); color: var(--ink);
+      box-shadow: 0 30px 80px rgba(40,36,33,.35);
+    }
+    dialog::backdrop { background: rgba(63,59,56,.45); backdrop-filter: blur(3px); }
+    dialog[open] { animation: pop .25s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+    .d-head {
+      position: sticky; top: 0; z-index: 1;
+      padding: 1.4rem 4rem 1.2rem 1.6rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c) 55%, var(--surface)), var(--surface));
+      border-bottom: 1px solid var(--line);
+    }
+    .d-head .eyebrow { color: var(--cd); margin-bottom: .3rem; }
+    .d-head h2 { font-size: 1.35rem; }
+    .d-head p { color: var(--ink-soft); font-size: .92rem; margin-top: .35rem; }
+    .d-close {
+      position: absolute; right: 1rem; top: 1rem; width: 44px; height: 44px; border-radius: 50%;
+      border: 0; background: rgba(255,255,255,.7); cursor: pointer; font-size: 1.4rem; color: var(--ink);
+    }
+    .d-close:hover { background: #fff; }
+    .d-body { padding: .5rem 1.6rem 1.6rem; }
+    .d-sec { padding-top: 1.4rem; }
+    .d-sec h3 {
+      font-size: .82rem; letter-spacing: .18em; color: var(--cd); font-weight: 600; margin-bottom: .7rem;
+      display: flex; gap: .5rem; align-items: baseline;
+    }
+    .d-sec h3 span { color: var(--ink-soft); font-weight: 400; letter-spacing: .05em; }
+    .d-sec ul { margin: 0; padding-left: 1.15rem; color: var(--ink-soft); font-size: .95rem; }
+    .d-sec li + li { margin-top: .35rem; }
+    .d-sec li b { color: var(--ink); }
+    .roles, .challenges { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .mini { background: var(--bg); border-radius: 14px; padding: .9rem 1rem; font-size: .9rem; color: var(--ink-soft); }
+    .mini b { display: block; color: var(--ink); margin-bottom: .2rem; font-size: .95rem; }
+    .action { border-left: 3px solid var(--c); padding: .2rem 0 .2rem 1rem; }
+    .action + .action { margin-top: 1rem; }
+    .action b { display: block; margin-bottom: .3rem; }
+    .action b i { font-style: normal; color: var(--cd); margin-right: .4rem; font-variant-numeric: tabular-nums; }
+    .results { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .results div { background: color-mix(in srgb, var(--c) 22%, var(--surface)); border-radius: 14px; padding: .7rem 1rem; font-size: .85rem; color: var(--ink-soft); }
+    .results b { display: block; color: var(--cd); font-size: 1.1rem; }
+    .reflect { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0 !important; }
+    .reflect li { margin: 0 !important; background: var(--bg); border-radius: 999px; padding: .35rem .9rem; font-size: .9rem; color: var(--ink); }
+    .d-nav { display: flex; justify-content: space-between; gap: .75rem; padding: 1.25rem 1.6rem 1.6rem; border-top: 1px solid var(--line); margin-top: 1.5rem; }
+    .d-nav .btn { font-size: .88rem; }
+
+    /* ── 聯繫合作 ── */
+    .contact-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    @media (max-width: 760px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .collab { padding: 1.6rem; }
+    .collab h3 { font-size: 1.05rem; margin-bottom: .9rem; }
+    .collab ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .collab li { display: flex; gap: .75rem; align-items: flex-start; font-size: .95rem; }
+    .collab li span:first-child {
+      flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--surface-2); font-size: .95rem;
+    }
+    .collab li small { display: block; color: var(--ink-soft); font-size: .84rem; }
+    .collab .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+
+    .methods { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .method { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem; }
+    .method .ico {
+      flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--c) 30%, var(--surface)); font-size: 1.2rem;
+    }
+    .method .txt { flex: 1; min-width: 0; }
+    .method .txt small { display: block; color: var(--ink-soft); font-size: .8rem; letter-spacing: .05em; }
+    .method .txt a, .method .txt span { color: var(--ink); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+    .method .txt a:hover { text-decoration: underline; text-decoration-color: var(--rose); text-underline-offset: 4px; }
+    .copy {
+      flex: none; font: inherit; font-size: .82rem; min-height: 38px; padding: .3rem .85rem;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); cursor: pointer;
+    }
+    .copy:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 150%);
+      background: var(--ink); color: var(--surface); padding: .7rem 1.25rem; border-radius: 999px;
+      font-size: .9rem; z-index: 60; transition: transform .3s; pointer-events: none;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    .to-top {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+      box-shadow: var(--shadow); font-size: 1.1rem; z-index: 15;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s;
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    footer {
+      margin-top: 5rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--line);
+      color: var(--ink-soft); font-size: .85rem;
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      section { padding-top: 3.75rem; }
+      .hero { padding-top: 2.5rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .avatar { width: 96px; height: 96px; font-size: 2.2rem; }
+      blockquote.motto { padding: 1.6rem 1.4rem; }
+      .d-head { padding: 1.2rem 3.75rem 1rem 1.25rem; }
+      .d-body { padding: .25rem 1.25rem 1.25rem; }
+      .d-nav { padding: 1rem 1.25rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="#home">Cynthia<span>| Portfolio</span></a>
+      <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="#home">首頁<small>Home</small></a></li>
+          <li><a href="#about">個人簡介<small>About</small></a></li>
+          <li><a href="#projects">專案實踐<small>Projects</small></a></li>
+          <li><a href="#contact">聯繫合作<small>Contact</small></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ══════════ 首頁 ══════════ -->
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="avatar" aria-hidden="true">芹</div>
+          <div>
+            <h1 id="name">梁宇芹</h1>
+            <p class="en">Liang Yu Chin · Cynthia</p>
+            <p class="tagline">教育 <i>×</i> 內容設計 <i>×</i> 專案企劃</p>
+            <p class="lead">將複雜知識轉化為可執行的內容方案、學習設計與專案實踐。</p>
+            <div class="actions">
+              <a class="btn" href="#projects">看看我的專案 →</a>
+              <a class="btn ghost" href="#contact">聯繫合作</a>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="motto card">
+          <p>讓複雜的知識，變成每個人都能理解、也用得上的學習。</p>
+          <p class="sub">Where ideas become learning, and learning becomes impact.</p>
+        </blockquote>
+
+        <div class="grid stats" role="list" aria-label="經歷數字">
+          <div class="card stat" role="listitem"><b>500+</b><span>小時個別化授課</span></div>
+          <div class="card stat" role="listitem"><b>~200</b><span>位親師生參與營隊</span></div>
+          <div class="card stat" role="listitem"><b>~100</b><span>篇作品統籌出版</span></div>
+          <div class="card stat" role="listitem"><b>GPA 4.1</b><span>清大書卷獎</span></div>
+        </div>
+
+        <div class="grid g3 quicknav">
+          <a class="card qn c-sage" href="#about">
+            <h3>個人簡介<small>About</small></h3>
+            <p>教育背景、專長能力、數位工具與語言。</p>
+            <span class="go">查看個人簡介 →</span>
+          </a>
+          <a class="card qn c-rose" href="#projects">
+            <h3>專案實踐<small>Projects</small></h3>
+            <p>社團創立、出版編務、營隊策辦、教育實踐。</p>
+            <span class="go">查看專案實踐 →</span>
+          </a>
+          <a class="card qn c-blue" href="#contact">
+            <h3>聯繫合作<small>Contact</small></h3>
+            <p>電子郵件、履歷與問卷表單，歡迎聊聊。</p>
+            <span class="go">前往聯繫合作 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 個人簡介 ══════════ -->
+    <section id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <h2 id="about-h" class="sec-title">個人簡介</h2>
+        <p class="about-head">從教育現場到專案管理，專注於教育、內容設計與社會影響力實踐。</p>
+        <p class="about-en">Strategy-oriented PM candidate focused on Education &amp; Social Impact</p>
+
+        <h3 class="sub-h">教育背景 <em>Education</em></h3>
+        <ol class="timeline">
+          <li class="card tl">
+            <time>2020.09 – 2024.06</time>
+            <div>
+              <h3>國立清華大學<small>National Tsing Hua University</small></h3>
+              <ul>
+                <li>科技管理學院 <strong>經濟學學士</strong>（Bachelor of Arts in Economics）</li>
+                <li><strong>書卷獎</strong>得主（GPA 4.1）· Academic Achievement Award</li>
+                <li>跨領域學習：法律、創新創業、教育數據學分學程</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card tl">
+            <time>2017.09 – 2020.06</time>
+            <div>
+              <h3>臺北市立中山女子高級中學<small>Taipei Municipal Zhongshan Girls' High School</small></h3>
+              <ul>
+                <li><strong>人文暨社會科學資優班</strong>（Humanities and Social Sciences Honors Program）</li>
+                <li>連續兩年參與全國人社資優專題研究發表</li>
+                <li>擔任校級代表出訪<strong>大阪與北京</strong>進行國際交流</li>
+                <li>輔修經濟、政治、心理、歷史、哲學、文學等人社學科</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="sub-h">專長能力 <em>Core Skills · 點開看實際案例</em></h3>
+        <div class="grid g2">
+          <details class="card skill c-sage">
+            <summary>
+              <h3>問題拆解與策略分析<small>Problem Structuring &amp; Insight Generation</small></h3>
+              <span class="toggle"><span class="t-open">看案例</span><span class="t-close">收合</span></span>
+              <ul class="chips"><li>#問題解構</li><li>#資源整合</li><li>#策略制定</li><li>#專案設計</li></ul>
+            </summary>
+            <div class="case">
+              <h4>【創社危機】從無人社團到學園偶像</h4>
+              <ul>
+                <li>創社初期零成員，觀察同儕痛點並重新定位目標族群</li>
+                <li>一週內規劃並執行跨校說明會，吸引近 50 人參與並完成團隊組建</li>
+                <li>半年內帶領團隊完成多場演出，觀眾超過 100 人</li>
+              </ul>
+            </div>
+          </details>
+          <details class="card skill c-rose">
+            <summary>
+              <h3>內容設計與知識轉譯<small>Program &amp; Content Design</small></h3>
+              <span class="toggle"><span class="t-open">看案例</span><span class="t-close">收合</span></span>
+              <ul class="chips"><li>#資訊重組</li><li>#內容規劃</li><li>#溝通轉譯</li><li>#使用者導向</li></ul>
+            </summary>
+            <div class="case">
+              <h4>【出版那些事】從學生作者到經濟編輯</h4>
+              <ul>
+                <li>任人社班文編長，三個月內統籌 30 位出訪成員完成近 100 篇作品的分工、撰稿與校對</li>
+                <li>擔任出版社經濟編輯，負責教科書內容設計與出版流程，製作客製化簡報並回應客戶需求</li>
+                <li>入職第二個月主導教材改版，將複雜段落重構為表格與圖像</li>
+              </ul>
+            </div>
+          </details>
+          <details class="card skill c-blue">
+            <summary>
+              <h3>專案推進與跨界協調<small>Project Coordination &amp; Execution</small></h3>
+              <span class="toggle"><span class="t-open">看案例</span><span class="t-close">收合</span></span>
+              <ul class="chips"><li>#專案管理</li><li>#部門協作</li><li>#企劃提案</li><li>#目標追蹤</li></ul>
+            </summary>
+            <div class="case">
+              <h4>【前往山海當老師】從萬里到池上</h4>
+              <ul>
+                <li>領導 10 人小組籌辦教育營隊，近 200 位親師生參與，獲教育部績優團隊獎項</li>
+                <li>半年內完成教案設計、試教與多方對接，小組達成團隊最高專案達成率</li>
+                <li>持續參與弱勢地區教學計畫，整合教育基金會與資深教師資源</li>
+              </ul>
+            </div>
+          </details>
+          <details class="card skill c-sand">
+            <summary>
+              <h3>使用者理解與情境洞察<small>User-centered Thinking</small></h3>
+              <span class="toggle"><span class="t-open">看案例</span><span class="t-close">收合</span></span>
+              <ul class="chips"><li>#方案設計</li><li>#需求分析</li><li>#深度訪談</li><li>#情境觀察</li></ul>
+            </summary>
+            <div class="case">
+              <h4>【探索你的可能性】從設計思考到學涯輔導</h4>
+              <ul>
+                <li>參與清大設計思考專案課程</li>
+                <li>將方法應用於家教與學涯輔導，依學生背景客製教案</li>
+                <li>擔任引導角色，協助多名學生錄取日本、澳洲及國內頂大科系</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <h3 class="sub-h">數位工具 <em>Digital Tools</em></h3>
+        <div class="grid tools">
+          <div class="card tool">
+            <h3><span aria-hidden="true">🗂️</span>數位辦公與團隊協作</h3>
+            <ul class="chips"><li>Google Workspace</li><li>Microsoft Office</li><li>Slack</li><li>Teams</li></ul>
+          </div>
+          <div class="card tool">
+            <h3><span aria-hidden="true">🎨</span>視覺轉譯與內容設計</h3>
+            <ul class="chips"><li>Gamma</li><li>Canva</li><li>Google Sites</li><li>Tldraw</li><li>Miro</li></ul>
+          </div>
+          <div class="card tool">
+            <h3><span aria-hidden="true">📊</span>數據分析與邏輯處理</h3>
+            <ul class="chips"><li>Excel（Query、VBA）</li><li>Power BI（Basic）</li><li>Tableau</li></ul>
+          </div>
+          <div class="card tool">
+            <h3><span aria-hidden="true">🤖</span>AI 協作與應用場景</h3>
+            <ul class="chips"><li>Claude</li><li>ChatGPT</li><li>NotebookLM</li><li>AI Agent</li><li>Power Automate（RPA）</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sub-h">使用語言 <em>Languages</em></h3>
+        <ul class="card langs">
+          <li class="lang c-sage"><b>中文<small>母語</small></b><div class="meter" role="img" aria-label="中文 C2"><i style="--w:100%"></i></div><span>C2</span></li>
+          <li class="lang c-rose"><b>英文<small>English · 中上級</small></b><div class="meter" role="img" aria-label="英文 B2"><i style="--w:68%"></i></div><span>B2</span></li>
+          <li class="lang c-blue"><b>日文<small>日本語 · 中級</small></b><div class="meter" role="img" aria-label="日文 B1 至 B2"><i style="--w:55%"></i></div><span>B1–B2</span></li>
+          <li class="lang c-sand"><b>西班牙文<small>Español · 初級</small></b><div class="meter" role="img" aria-label="西班牙文 A2"><i style="--w:30%"></i></div><span>A2</span></li>
+        </ul>
+
+        <h3 class="sub-h">興趣 <em>Interests</em></h3>
+        <div class="grid interests">
+          <div class="card interest c-sage"><span class="ico" aria-hidden="true">💡</span><div><b>知識轉譯</b><p>把抽象理論變成圖表、生活情境與多媒體教材。</p></div></div>
+          <div class="card interest c-rose"><span class="ico" aria-hidden="true">🤖</span><div><b>AI 與數位工具</b><p>用 Claude Artifacts 做互動課程、課後複習與錯題題庫。</p></div></div>
+          <div class="card interest c-blue"><span class="ico" aria-hidden="true">🌏</span><div><b>新興科技與國際政經</b><p>關注趨勢，發想成跨領域學習主題。</p></div></div>
+          <div class="card interest c-sand"><span class="ico" aria-hidden="true">📜</span><div><b>國學經典</b><p>嘗試把經典名著整理成全年齡可用的線上資料庫。</p></div></div>
+          <div class="card interest c-sage"><span class="ico" aria-hidden="true">✍️</span><div><b>文字創作</b><p>生活隨筆、旅行紀錄、文學分享與時事觀點。</p></div></div>
+          <div class="card interest c-rose"><span class="ico" aria-hidden="true">💃</span><div><b>ACG 宅舞</b><p>從愛好者到創社人，帶團隊站上舞台。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 專案實踐 ══════════ -->
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-h" class="sec-title">專案實踐</h2>
+        <p class="sec-lead">透過四項代表性專案，了解我在內容設計、專案協調、教育實踐與資源整合中的經驗與成果。每個專案都依「背景 → 角色 → 挑戰 → 行動 → 成果 → 反思」整理。</p>
+
+        <div class="filters" role="group" aria-label="依能力篩選專案">
+          <button type="button" aria-pressed="true" data-filter="all">全部</button>
+          <button type="button" aria-pressed="false" data-filter="lead">團隊領導</button>
+          <button type="button" aria-pressed="false" data-filter="content">內容設計</button>
+          <button type="button" aria-pressed="false" data-filter="pm">專案管理</button>
+          <button type="button" aria-pressed="false" data-filter="edu">教育與學習設計</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="filter-status" style="position:absolute;left:-9999px"></p>
+
+        <div class="grid projects" id="project-list"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 聯繫合作 ══════════ -->
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h" class="sec-title">聯繫合作</h2>
+        <p class="sec-lead">聯繫方式與合作邀約，一起共創未來的更多可能。</p>
+
+        <div class="contact-wrap">
+          <div class="card collab">
+            <h3>我正在尋找的機會</h3>
+            <ul>
+              <li><span aria-hidden="true">📘</span><div>素養教材設計・教材編輯<small>跨領域議題研究、閱讀理解與題組設計、文字校訂</small></div></li>
+              <li><span aria-hidden="true">🧩</span><div>教育內容企劃・產品企劃<small>把多元議題與教育趨勢轉化為有學習價值的內容</small></div></li>
+              <li><span aria-hidden="true">🌱</span><div>社會影響力與專案企劃<small>教育營隊、弱勢地區教學計畫、跨單位協作</small></div></li>
+              <li><span aria-hidden="true">💻</span><div>遠端與混合工作<small>全職、兼職皆可，對遠端工作有意願</small></div></li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="mailto:yuchinliang0925@gmail.com?subject=%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84%EF%BD%9C%E4%BE%86%E8%87%AA%E4%BD%9C%E5%93%81%E9%9B%86">寫信給我 ✉️</a>
+              <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSe4DKK6N0mCwoUt7DR3yfFuqV98qyztPD4t4pc5XNouDo5b7A/viewform" target="_blank" rel="noopener">填寫聯繫表單 ↗</a>
+            </div>
+          </div>
+
+          <ul class="methods">
+            <li class="card method c-rose">
+              <span class="ico" aria-hidden="true">✉️</span>
+              <div class="txt"><small>電子郵件 Email</small><a href="mailto:yuchinliang0925@gmail.com">yuchinliang0925@gmail.com</a></div>
+              <button class="copy" type="button" data-copy="yuchinliang0925@gmail.com" aria-label="複製電子郵件">複製</button>
+            </li>
+            <li class="card method c-sage">
+              <span class="ico" aria-hidden="true">📞</span>
+              <div class="txt"><small>聯繫號碼 Phone</small><a href="tel:+886930979895">+886 930 979 895</a></div>
+              <button class="copy" type="button" data-copy="+886930979895" aria-label="複製電話號碼">複製</button>
+            </li>
+            <li class="card method c-blue">
+              <span class="ico" aria-hidden="true">📍</span>
+              <div class="txt"><small>現居城市 Location</small><a href="https://maps.app.goo.gl/8qAJbhcWojkXDHj3A" target="_blank" rel="noopener">台灣・桃園市 ↗</a></div>
+            </li>
+            <li class="card method c-sand">
+              <span class="ico" aria-hidden="true">📄</span>
+              <div class="txt"><small>個人履歷 Résumé</small><a href="https://drive.google.com/file/d/1izoX-VKRESJXJ1NfG-np7mii0WHi4JZz/view?usp=sharing" target="_blank" rel="noopener">104 格式完整版本 ↗</a></div>
+            </li>
+            <li class="card method c-sage">
+              <span class="ico" aria-hidden="true">📝</span>
+              <div class="txt"><small>問卷表單 Form</small><a href="https://docs.google.com/forms/d/e/1FAIpQLSe4DKK6N0mCwoUt7DR3yfFuqV98qyztPD4t4pc5XNouDo5b7A/viewform" target="_blank" rel="noopener">個人網站訪客問卷與聯繫表單 ↗</a></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Cynthia | Portfolio. All Rights Reserved.</span>
+      <span>梁宇芹 Liang Yu Chin · 教育 × 內容設計 × 專案企劃</span>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到頂端">↑</button>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="project-dialog" aria-labelledby="d-title">
+    <div class="d-head">
+      <p class="eyebrow" id="d-eyebrow"></p>
+      <h2 id="d-title"></h2>
+      <p id="d-intro"></p>
+      <button class="d-close" type="button" aria-label="關閉">×</button>
+    </div>
+    <div class="d-body" id="d-body"></div>
+    <div class="d-nav">
+      <button class="btn ghost" type="button" id="d-prev"></button>
+      <button class="btn ghost" type="button" id="d-next"></button>
+    </div>
+  </dialog>
+
+  <script>
+    /* ───────── 專案資料 ───────── */
+    const PROJECTS = [
+      {
+        id: 'club', color: 'c-sage', emoji: '💃', cats: ['lead', 'pm'],
+        title: '社團創立與營運', en: 'Community Building & Leadership',
+        intro: '發起 ACG 宅舞社團組建計畫，整合校內外資源並完成多場公開演出。',
+        metrics: [['~50', '人出席跨校說明會'], ['100+', '位觀眾參與演出'], ['0 → 1', '從零成員創社']],
+        tags: ['#團隊領導', '#資源整合', '#企劃提案', '#職能分工', '#訓練設計'],
+        background: [
+          '校園節奏緊湊，社團風氣低落',
+          '校內外社團多以既有舞種與固定社群招生',
+          '同好缺乏明確的訓練管道與演出機會'
+        ],
+        roles: [
+          ['社團創辦人', '定位社團、規劃草創方案、研擬招募策略、建立核心團隊'],
+          ['社團負責人', '整合校內外資源、處理場地租借與分工、爭取演出機會'],
+          ['課程規劃者', '建立期初調查機制、規劃社課內容與訓練設計']
+        ],
+        challenges: [
+          ['成員招募', '目標群體小眾，無法只靠廣泛曝光'],
+          ['訓練設計', '缺乏管道、無法長時練習，需限制社課時長'],
+          ['資源公關', '演出機會稀缺、既有印象僵固，需重建外部信任']
+        ],
+        actions: [
+          ['成員招募：跨校說明會', ['以問卷分析參與意願、性別、訓練時間與社課內容', '一週內完成填答分析並提出方案', '獨自主持近 50 人出席的說明會']],
+          ['訓練設計：彈性訓練課', ['建立社團群組，再次調查程度與期待', '第二學期初預留訓練空檔', '規範社課不超過 3 小時，另覓易借場地做自選加練']],
+          ['資源公關：校內展演與校外社群', ['在校內 ACG 之夜首演', '鼓勵團員演出並協助組團', '利用 Discord 群組宣傳訓練照片與演出影像']]
+        ],
+        reflection: ['從夢想到行動', '從行動到挫折', '從挫折到前行']
+      },
+      {
+        id: 'publish', color: 'c-rose', emoji: '📚', cats: ['content', 'pm'],
+        title: '出版編務與內容設計', en: 'Publishing & Content Editing',
+        intro: '從文學作品到經濟學教材，累積書寫、校對、版務、內容設計與知識轉譯經驗。',
+        metrics: [['~100', '篇作品整稿成書'], ['30', '位作者統籌'], ['1 個月', '完成教材改版']],
+        tags: ['#內容設計', '#知識轉譯', '#時程規劃', '#專案管理', '#部門協作'],
+        background: [
+          '作者眾多、風格不一，篇幅龐雜且截稿壓力大',
+          '需與行政、設計、印刷廠商交涉',
+          '選文需兼顧作家風格與整體意象；版務需要時程、文學、經濟、排版、美編等跨域能力'
+        ],
+        roles: [
+          ['團隊文編長', '規劃作者群撰文分工與收稿時程，管理文編部門與跨部協作'],
+          ['經濟類編輯', '負責高中至大專經濟書類的校對、排版、題目撰寫與客戶需求回應'],
+          ['教材設計師', '以表格、圖像與生活情境呈現複雜段落，導入數位工具優化教材']
+        ],
+        challenges: [
+          ['內容整合', '作者多、風格落差大'],
+          ['知識轉譯', '專業門檻高、讀者程度不一'],
+          ['時程壓力', '跨部門協作多、節點緊湊']
+        ],
+        actions: [
+          ['文學成果集：作者群管理與成書統籌', ['以訪前問卷確認作者與撰文分工', '安排文編部門 4 人進度，規劃三校時程，篩選整稿近 100 篇作品', '與美編協作版面，與廠商討論書封與印刷', '半年內完成訪前調查、出訪、訪後撰文與印刷']],
+          ['經濟教材：出版流程與內容編輯', ['規劃涵蓋行政、設計、印務的出版專案', '依經濟學背景修訂排版、繪製模型並設計跨域題組', '製作投影片、學習單、活用題組與數位教材', '收集回饋，判斷即時修正或留待改版']],
+          ['數位教材：客製需求與知識轉譯', ['深入了解親師生需求', '導入 AI 協作，設計遊戲、Podcast 等素材', '建立「教材構思 → 大綱草擬 → 素材製作」流程']]
+        ],
+        reflection: ['從文字到系統', '從專業到易讀', '從執行到協作']
+      },
+      {
+        id: 'camp', color: 'c-blue', emoji: '⛰️', cats: ['lead', 'pm', 'edu'],
+        title: '營隊策辦與跨界協調', en: 'Program Planning & Collaboration',
+        intro: '以高需求地區教育營隊為場域，完成教案設計、校方對接與現場執行，並獲教育部績優團隊獎項。',
+        metrics: [['~200', '位親師生參與'], ['10', '人小組領導'], ['🏆', '教育部績優團隊']],
+        tags: ['#專案執行', '#目標追蹤', '#動態迭代', '#參與洞察', '#外部協作'],
+        background: [
+          '山海小校學生背景與課程需求多元',
+          '需在兼顧日間課業下完成設計、教具、試教與校方對接',
+          '需平衡學生團隊、校方教師、家長與當地學童的期待'
+        ],
+        roles: [
+          ['組別負責人', '領導 10 人小組，負責任務分配、目標追蹤、現場調度與檢討會議'],
+          ['課程設計者', '與團隊發想主題、設計背景故事並規劃教案與教具'],
+          ['現場執行者', '處理突發事項、記錄教學情況，與校方回報並調整活動']
+        ],
+        challenges: [
+          ['課程設計', '學生程度落差大'],
+          ['時程規劃', '籌備期長、可投入時間有限'],
+          ['即時協作', '突發狀況多、多方需求衝突']
+        ],
+        actions: [
+          ['課程設計：從主題發想到教案落地', ['以「農曆新年 × 美食」為主題', '結合理財、烹飪等應用情境設計教案，交由成員規劃與教學', '預先試教，並依每日教學情況調整隔日內容']],
+          ['專案推進：時程控管與任務分工', ['將半年時程拆為教案設計、教具製作、試教、現場執行等階段', '使用共編檔案與進度會議同步', '設定具緩衝的交付期限']],
+          ['現場協作：校方對接與即時調整', ['與學校確認資源、學生資料、場地與限制', '營前進行場勘與試教', '建立校方回報機制']]
+        ],
+        reflection: ['從規劃到實踐', '從設計到調整', '從未知到付出']
+      },
+      {
+        id: 'teach', color: 'c-sand', emoji: '🧭', cats: ['edu', 'content'],
+        title: '教育實踐與學習設計', en: 'Learning Design',
+        intro: '依學生背景、學習狀態與升學目標，設計個別化學習策略與陪伴方案。',
+        metrics: [['500+', '小時授課'], ['5 年+', '個別化教學'], ['🇯🇵 🇦🇺 🇹🇼', '協助錄取目標校系']],
+        tags: ['#需求分析', '#方案設計', '#數位協作', '#關係維護', '#溝通表達'],
+        background: [
+          '家教課程需依學生程度與目標規劃',
+          '對排斥傳統課堂或應試教育的學生，需先建立理解',
+          '親師生對學涯目標容易產生分歧'
+        ],
+        roles: [
+          ['家教教師', '結合學生程度、家長期許與校內教學調整教法'],
+          ['學習設計者', '運用數位工具設計互動教材與檢核活動'],
+          ['學涯規劃者', '依興趣、升學意向與家長意見，引導目標設定、讀書計畫與校系申請策略']
+        ],
+        challenges: [
+          ['需求多元', '每位學生的程度與目標都不同'],
+          ['動機培養', '打破低動機與低成就的惡性循環'],
+          ['期望整合', '學生、家長與外在期待的落差']
+        ],
+        actions: [
+          ['需求分析', ['透過試教與電訪了解程度、學習風格與困難', '擬定段考、學期與升學方案，並持續追蹤調整']],
+          ['學習設計', ['設計分層教材', '結合 AI 與 Tldraw 設計互動教材', '強調生活應用與日常作業']],
+          ['學涯輔導', ['整理學生的性格、興趣與專長', '比較各升學管道的難易與風險', '規劃申請流程並隨變化調整']]
+        ],
+        reflection: ['從理解到教學', '從方案到課程', '從指導到陪伴']
+      }
+    ];
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    /* ───────── 專案卡片 ───────── */
+    const list = document.getElementById('project-list');
+    list.innerHTML = PROJECTS.map((p, i) => `
+      <article class="card project ${p.color}" data-cats="${p.cats.join(' ')}">
+        <div class="p-cover" aria-hidden="true"><span class="num">0${i + 1}</span><span class="emoji">${p.emoji}</span></div>
+        <div class="p-body">
+          <h3>${esc(p.title)}<small>${esc(p.en)}</small></h3>
+          <p>${esc(p.intro)}</p>
+          <div class="p-metrics">${p.metrics.map(m => `<div><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div>
+          <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <button class="btn ghost" type="button" data-open="${i}">閱讀完整專案 →</button>
+        </div>
+      </article>`).join('');
+
+    /* 篩選 */
+    const filterBtns = document.querySelectorAll('.filters button');
+    const status = document.getElementById('filter-status');
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      let n = 0;
+      list.querySelectorAll('.project').forEach(card => {
+        const show = f === 'all' || card.dataset.cats.split(' ').includes(f);
+        card.hidden = !show; if (show) n++;
+      });
+      status.textContent = `顯示 ${n} 個專案`;
+    }));
+
+    /* ───────── 專案詳情視窗 ───────── */
+    const dlg = document.getElementById('project-dialog');
+    const prevBtn = document.getElementById('d-prev');
+    const nextBtn = document.getElementById('d-next');
+    let current = 0, opener = null;
+
+    function render(i) {
+      const p = PROJECTS[i];
+      current = i;
+      dlg.className = p.color;
+      document.getElementById('d-eyebrow').textContent = `Project 0${i + 1} · ${p.en}`;
+      document.getElementById('d-title').textContent = p.title;
+      document.getElementById('d-intro').textContent = p.intro;
+      document.getElementById('d-body').innerHTML = `
+        <div class="d-sec"><h3>背景與情境 <span>Background</span></h3>
+          <ul>${p.background.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+        <div class="d-sec"><h3>角色與任務 <span>Role &amp; Task</span></h3>
+          <div class="roles">${p.roles.map(r => `<div class="mini"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join('')}</div></div>
+        <div class="d-sec"><h3>困難與挑戰 <span>Challenge</span></h3>
+          <div class="challenges">${p.challenges.map(r => `<div class="mini"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join('')}</div></div>
+        <div class="d-sec"><h3>行動與決策 <span>Actions</span></h3>
+          ${p.actions.map((a, k) => `<div class="action"><b><i>0${k + 1}</i>${esc(a[0])}</b><ul>${a[1].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="d-sec"><h3>成果與影響 <span>Results</span></h3>
+          <div class="results">${p.metrics.map(m => `<div><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div></div>
+        <div class="d-sec"><h3>反思與學習 <span>Reflection</span></h3>
+          <ul class="reflect">${p.reflection.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
+      const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
+      const next = PROJECTS[(i + 1) % PROJECTS.length];
+      prevBtn.textContent = `← ${prev.title}`;
+      nextBtn.textContent = `${next.title} →`;
+      dlg.scrollTop = 0;
+    }
+
+    function openProject(i, from) {
+      opener = from || null;
+      render(i);
+      dlg.showModal();
+      document.body.classList.add('modal-open');
+      dlg.querySelector('.d-close').focus();
+      history.replaceState(null, '', '#project-' + PROJECTS[i].id);
+    }
+    function closeProject() { dlg.close(); }
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      history.replaceState(null, '', '#projects');
+      opener?.focus();
+    });
+
+    list.addEventListener('click', e => {
+      const b = e.target.closest('[data-open]');
+      if (b) openProject(+b.dataset.open, b);
+    });
+    dlg.querySelector('.d-close').addEventListener('click', closeProject);
+    dlg.addEventListener('click', e => { if (e.target === dlg) closeProject(); }); // 點背景關閉
+    prevBtn.addEventListener('click', () => render((current + PROJECTS.length - 1) % PROJECTS.length));
+    nextBtn.addEventListener('click', () => render((current + 1) % PROJECTS.length));
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') prevBtn.click();
+      if (e.key === 'ArrowRight') nextBtn.click();
+    });
+
+    // 支援直接分享專案連結，例如 index.html#project-camp
+    const m = location.hash.match(/^#project-(\w+)/);
+    if (m) {
+      const i = PROJECTS.findIndex(p => p.id === m[1]);
+      if (i >= 0) openProject(i);
+    }
+
+    /* ───────── 手機選單 ───────── */
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    });
+    nav.addEventListener('click', e => {
+      if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    /* ───────── 導覽列標示目前區塊 ───────── */
+    const links = [...nav.querySelectorAll('a')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['home', 'about', 'projects', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+
+    /* ───────── 捲動進度與回到頂端 ───────── */
+    const bar = document.querySelector('.progress');
+    const topBtn = document.querySelector('.to-top');
+    function onScroll() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      topBtn.classList.toggle('show', h.scrollTop > 600);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn.addEventListener('click', () => {
+      scrollTo({ top: 0 });
+      document.querySelector('.brand').focus({ preventScroll: true });
+    });
+
+    /* ───────── 複製聯絡資訊 ───────── */
+    const toast = document.querySelector('.toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy);
+        showToast('已複製：' + b.dataset.copy);
+        b.textContent = '已複製 ✓';
+        setTimeout(() => (b.textContent = '複製'), 1800);
+      } catch {
+        showToast('無法自動複製，請手動選取文字');
+      }
+    }));
+  </script>
+</body>
+</html>
